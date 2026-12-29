@@ -16,7 +16,14 @@ instrumentation. Cargo features remove both and leave speed unchanged:
 | **today**: `30848511`, default features | 846 KB | 312 KB | |
 | Step 1: `default-features = false, features = ["std", "simd"]` | 634 KB | 232 KB | −26% |
 | Step 2: also compile out profiling (prototype) | 597 KB | 215 KB | −31% |
-| **now**: `8becfd9f` (0.13.0), steps 1 and 2 | 593 KB | 217 KB | −30% |
+| `8becfd9f` (0.13.0), steps 1 and 2 | 593 KB | 217 KB | −30% |
+| **now**: `eaaba2e5` (0.15.1 plus fixes), steps 1 and 2 | 1,451 KB | 402 KB | +29% |
+
+The last row is the price of upstream's rewritten decoder: more specialized
+wavelet and SIMD code, and no encode code. It decodes the same pixels in about
+44% less time (384 viewer regions, 13.8 s to 7.8 s in Node). `opt-level = "s"`
+only gets it down to 362 KB and decodes about 20% slower than `opt-level = 3`,
+so we keep 3. The rest of this page describes the builds before that row.
 
 All builds use simd128, then `wasm-bindgen` and `wasm-opt -O3`, as in
 `wasm/build.sh`. The test suite passes on each (59 tests, plus the 10 Kakadu
